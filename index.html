@@ -86,6 +86,12 @@ main{box-sizing:content-box;max-width:1000px;margin:0 auto;padding-block:20px 64
 .tag.ooc{background:var(--tag-ooc)}
 .tag.pair{background:var(--tag-pair)}
 .tag.tool{background:var(--tag-tool)}
+.tag.end{background:var(--line)}
+.card.off{background:transparent;border-style:dashed;cursor:not-allowed}
+.card.off:hover{transform:none;box-shadow:none}
+.card.off .glyph{background:var(--line);filter:grayscale(1);opacity:.55}
+.card.off:hover .glyph{animation:none}
+.card.off .name{color:var(--muted);text-decoration:line-through}
 .body{min-width:0;display:flex;flex-direction:column;gap:4px}
 .name{font-weight:700;font-size:16px;line-height:1.4;text-wrap:balance}
 .desc{color:var(--muted);font-size:13.5px;line-height:1.55}
@@ -151,7 +157,7 @@ const items = [
   {t:"JEALOUS CAFE", g:"🍰", d:"질투가 터지기 전에 달래는 2분 서빙 게임", c:"ooc", n:2, url:"https://yuuuulll35.github.io/jealous-cafe/"},
   {t:"PLUSH BOOTH", g:"🧸", d:"말랑한 인형 친구들과 찍는 네컷 사진", c:"pair", url:"https://yuuuulll35.github.io/plush-booth/"},
   {t:"BLANKET WAR", g:"🛏️", d:"잠든 두 사람, 이불은 누가 차지할까?", c:"ooc", n:1, url:"https://yuuuulll35.github.io/blanket-war/"},
-  {t:"2026 LOVE RECAP", g:"🏆", d:"두 사람의 한 해를 돌아보는 연애 결산", c:"ooc", n:3, url:"https://yuuuulll35.github.io/pair-recap-2026/"},
+  {t:"2026 LOVE RECAP", g:"🏆", d:"더 이상 플레이할 수 없어요", c:"ooc", n:3, off:true, url:"https://yuuuulll35.github.io/pair-recap-2026/"},
   {t:"EGG LOG", g:"🐣", d:"나는 어떤 PC로 굴리고 있을까?", c:"ooc", n:2, url:"https://yuuuulll35.github.io/rp-diagnosis/"},
   {t:"UNREAD ONE", g:"💬", d:"NPC의 메신저를 몰래 열어 보자", c:"ooc", n:5, url:"https://yuuuulll35.github.io/unread-one/"},
   {t:"EYES ONLY", g:"📸", d:"PC 곁을 경계하는 NPC의 감시 일지", c:"ooc", n:3, url:"https://yuuuulll35.github.io/eyes_only/"},
@@ -188,16 +194,16 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 function render(){
   const shown=items.filter(i=>filter==="all"||i.c===filter);
   $list.innerHTML = shown.length ? shown.map((i,n)=>`
-    <li style="--i:${n}"><a class="card ${i.c}" href="${i.url}" target="_blank" rel="noopener">
+    <li style="--i:${n}">${i.off ? `<div class="card off">` : `<a class="card ${i.c}" href="${i.url}" target="_blank" rel="noopener">`}
       <span class="head">
         <span class="glyph" aria-hidden="true">${i.g}</span>
-        <span class="tag ${i.c}">${label[i.c]}${i.n ? `<span class="n">${i.n}개</span>` : ""}</span>
+        ${i.off ? `<span class="tag end">종료</span>` : `<span class="tag ${i.c}">${label[i.c]}${i.n ? `<span class="n">${i.n}개</span>` : ""}</span>`}
       </span>
       <span class="body">
         <span class="name">${esc(i.t)}</span>
         <span class="desc">${esc(i.d)}</span>
       </span>
-    </a></li>`).join("") : `<li class="empty">찾는 작품이 없어요.</li>`;
+    ${i.off ? "</div>" : "</a>"}</li>`).join("") : `<li class="empty">찾는 작품이 없어요.</li>`;
 }
 render();
 </script>
